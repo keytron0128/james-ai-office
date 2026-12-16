@@ -326,7 +326,6 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-left: auto;
   padding: 3px 8px;
   border-radius: 999px;
   font-size: 10.5px;
@@ -353,10 +352,20 @@ main {
 }
 
 .agent-time {
-  margin: 7px 0 0;
+  margin: 0;
   font-size: 10.5px;
   color: var(--tx-3);
   font-variant-numeric: tabular-nums;
+}
+
+.agent-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
 }
 
 /* ── 업무 보고 피드 ────────────────────────── */
@@ -645,10 +654,21 @@ select {
 
 /* ── 좁은 화면: 연결 상태는 점으로만 ──────── */
 @media (max-width: 470px) {
-  .brand h1 { font-size: 16px; }
+  .brand-mark { width: 38px; height: 38px; flex-basis: 38px; font-size: 19px; border-radius: 12px; }
+  .brand { gap: 9px; }
+  .brand h1 { font-size: 15px; }
+  .brand p { font-size: 10.5px; }
   .conn-pill { padding: 0; width: 34px; height: 34px; justify-content: center; }
   .conn-pill #connText { display: none; }
   .conn-pill .dot { width: 9px; height: 9px; }
+  .banner p { font-size: 11.5px; }
+}
+
+/* ── 좁은 화면: 새 할 일 폼 ┈────────────────── */
+@media (max-width: 560px) {
+  .tf-row { flex-wrap: wrap; }
+  .tf-row > select { flex: 1 1 100%; max-width: none; }
+  .tf-row > input[name="memo"] { flex: 1 1 auto; }
 }
 
 /* ── 태블릿 / PC ───────────────────────────── */

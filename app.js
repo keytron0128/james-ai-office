@@ -392,10 +392,12 @@
         '<div class="agent-top">' +
           '<div class="avatar" aria-hidden="true">' + meta.emoji + '</div>' +
           '<div class="agent-name"><b>' + esc(meta.name) + '</b><span>' + esc(meta.role) + '</span></div>' +
-          '<span class="status" data-s="' + esc(a.status) + '">' + esc(a.status) + '</span>' +
         '</div>' +
         '<p class="agent-msg">' + msg + '</p>' +
-        '<p class="agent-time">' + (a.at ? '마지막 활동 · ' + relTime(a.at) : '활동 기록 없음') + '</p>' +
+        '<div class="agent-foot">' +
+          '<span class="status" data-s="' + esc(a.status) + '">' + esc(a.status) + '</span>' +
+          '<span class="agent-time">' + (a.at ? relTime(a.at) : '기록 없음') + '</span>' +
+        '</div>' +
       '</article>';
     }).join('');
 
