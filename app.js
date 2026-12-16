@@ -296,7 +296,7 @@
     if (!S.db) {
       S.live = false;
       S.error = '';
-      S.data = demoData();
+      if (!S.data) S.data = demoData();
       S.lastSync = new Date();
       paint('demo');
       return Promise.resolve();
@@ -316,7 +316,7 @@
     }).catch(function (err) {
       S.error = describe(err);
       if (!S.live) {
-        S.data = demoData();
+        if (!S.data) S.data = demoData();
         S.hasAgents = S.data.hasAgents;
         S.lastSync = new Date();
         paint('error');
@@ -513,14 +513,14 @@
     renderAll();
 
     if (!S.live) {
-      toast('데모 모드 — "' + STATUS_LABEL[status] + '"(으)로 바꿨어요 (새로고침하면 사라져요)');
+      toast('데모 모드 — "' + STATUS_LABEL[status] + '"로 바꿨어요 (새로고침하면 사라져요)');
       return;
     }
     api('office/tasks/' + id + '.json', {
       method: 'PATCH',
       body: { status: status, updatedAt: t.at }
     }).then(function () {
-      toast('"' + STATUS_LABEL[status] + '"(으)로 바꿨어요');
+      toast('"' + STATUS_LABEL[status] + '"로 바꿨어요');
       scheduleSync(700);
     }).catch(function (err) {
       t.status = prev;
@@ -699,6 +699,7 @@
     clearInterval(S.timer);
     S.timer = setInterval(function () {
       if (document.hidden) return;
+      if (!S.db) return;
       if (document.querySelector('dialog[open]')) return;
       sync();
     }, REFRESH_MS);
