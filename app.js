@@ -636,6 +636,7 @@
     S.db = '';
     S.live = false;
     S.error = '';
+    S.data = null;
     closeModal();
     sync();
     toast('연결을 해제했어요 — 데모 모드로 돌아갑니다');
